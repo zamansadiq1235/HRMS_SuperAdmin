@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/analytics/view/analytics_screen.dart';
+import '../../features/audit_logs/view/audit_logs_screen.dart';
 import '../../features/auth/provider/auth_provider.dart';
 import '../../features/auth/view/login_screen.dart';
 import '../../features/companies/view/companies_list_screen.dart';
 import '../../features/dashboard/view/dashboard_screen.dart';
 import '../../features/dashboard/view/owner_shell.dart';
+import '../../features/features_flags/view/feature_flag_screen.dart';
+import '../../features/support_tickets/view/support_ticket_screen.dart';
+
 
 class OwnerDestination {
   const OwnerDestination({required this.path, required this.label, required this.icon, required this.selectedIcon, required this.builder});
@@ -32,6 +37,37 @@ final ownerDestinations = <OwnerDestination>[
     selectedIcon: Icons.business,
     builder: (context) => const CompaniesScreen(),
   ),
+  OwnerDestination(
+    path: 'feature-flags',
+    label: 'Feature Flags',
+    icon: Icons.flag_outlined,
+    selectedIcon: Icons.flag,
+    builder: (context) => const FeatureFlagsScreen(),
+  ),
+  
+OwnerDestination(
+  path: 'support-tickets',
+  label: 'Support',
+  icon: Icons.support_agent_outlined,
+  selectedIcon: Icons.support_agent,
+  builder: (context) => const SupportTicketsScreen(),
+),
+OwnerDestination(
+  path: 'audit-logs',
+  label: 'Audit Logs',
+  icon: Icons.history,
+  selectedIcon: Icons.history_toggle_off,
+  builder: (context) => const AuditLogsScreen(),
+),
+
+OwnerDestination(
+  path: 'analytics',
+  label: 'Analytics',
+  icon: Icons.bar_chart_outlined,
+  selectedIcon: Icons.bar_chart,
+  builder: (context) => const AnalyticsScreen(),
+),
+
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {

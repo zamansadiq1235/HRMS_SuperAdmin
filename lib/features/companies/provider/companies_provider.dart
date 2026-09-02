@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import '../../auth/provider/auth_provider.dart';
 
+
 class Company {
   final String id;
   final String name;
@@ -134,3 +135,52 @@ class CompaniesNotifier extends StateNotifier<CompaniesState> {
 final companiesProvider = StateNotifierProvider<CompaniesNotifier, CompaniesState>((ref) {
   return CompaniesNotifier(ref);
 });
+
+// Add this class near the top, alongside Company:
+
+class CompanyDetail {
+  final String id;
+  final String name;
+  final String? industry;
+  final String? country;
+  final String? timezone;
+  final String status;
+  final String? planName;
+  final String? subscriptionStatus;
+  final String createdAt;
+
+  CompanyDetail({
+    required this.id,
+    required this.name,
+    this.industry,
+    this.country,
+    this.timezone,
+    required this.status,
+    this.planName,
+    this.subscriptionStatus,
+    required this.createdAt,
+  });
+
+  factory CompanyDetail.fromJson(Map<String, dynamic> json) => CompanyDetail(
+        id: json['id'] as String,
+        name: json['name'] as String,
+        industry: json['industry'] as String?,
+        country: json['country'] as String?,
+        timezone: json['timezone'] as String?,
+        status: json['status'] as String,
+        planName: json['plan_name'] as String?,
+        subscriptionStatus: json['subscription_status'] as String?,
+        createdAt: json['created_at'] as String,
+      );
+}
+
+// Add this method inside CompaniesNotifier:
+Future<CompanyDetail?> fetchCompanyDetail(String id, Ref ref) async {
+  try {
+    final dio = ref.read(apiClientProvider).dio;
+    final response = await dio.get('/platform/companies/$id');
+    return CompanyDetail.fromJson(response.data['company'] as Map<String, dynamic>);
+  } on DioException {
+    return null;
+  }
+}
